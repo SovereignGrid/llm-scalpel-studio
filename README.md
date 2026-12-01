@@ -14,7 +14,15 @@
   &nbsp;&middot;&nbsp;
   <a href="https://buy.polar.sh/polar_cl_zzl0vi4xea1qtvoiaTFcZtgPhxuo6FwPjKcT00IPHGh"><strong>Get 7-Day Pass ($24.95)</strong></a>
   &nbsp;&middot;&nbsp;
+  <a href="WHITEPAPER.md"><strong>Technical Whitepaper</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="docs/LLM_Scalpel_Studio_Technical_Whitepaper_v1.0.pdf"><strong>Download PDF</strong></a>
+  &nbsp;&middot;&nbsp;
   <a href="https://sovereigngrid.app"><strong>sovereigngrid.app</strong></a>
+</p>
+
+<p align="center">
+  <img src="assets/scalpel_walkthrough_preview.gif" alt="LLM Scalpel Studio 30-Second Walkthrough: Inspect, Auto-Tune GREEN, Split-Screen A/B, and GGUF Export" width="840" />
 </p>
 
 ---
@@ -105,9 +113,39 @@ F11008E43BDBF4BEDD8CE0743672259BD1BAE4C1958BB7A2C7643C4221867382
 
 ---
 
-## Technical Whitepaper *(Coming in Phase 6B)*
+## Technical Whitepaper & Verified Benchmarks (v1.0)
 
-The publication-grade **LLM Scalpel Studio Technical Whitepaper v1.0** (covering weight surgery methodology, Auto-Peak Layer Weighting, Dual Ridge Rank-1 GGUF folding, Logic Integrity telemetry, and multi-model verified benchmarks) will be published in this repository as `WHITEPAPER.md` and PDF in **Phase 6B**.
+Read the complete, proprietary-safe **LLM Scalpel Studio Technical Whitepaper v1.0** covering representation-space orthogonalization, multi-vector `float32` CAA steering, Auto-Peak Layer Weighting, Dual Ridge Rank-1 GGUF folding, Live Logic Integrity telemetry, and hardware-locked offline licensing:
+
+- **Read Online (Markdown):** [`WHITEPAPER.md`](WHITEPAPER.md)
+- **Download Formatted PDF:** [`docs/LLM_Scalpel_Studio_Technical_Whitepaper_v1.0.pdf`](docs/LLM_Scalpel_Studio_Technical_Whitepaper_v1.0.pdf)
+
+### Verified Multi-Model Benchmark Highlights *(GTX 1650 Ti 4 GB VRAM · Windows x64 · LM Studio CUDA 12)*
+
+| Model | Architecture | Cognitive Mode | Base → Post PPL | PPL Δ | KL-Div | Integrity | GGUF Steering Path | Parity KL | `Q4_K_M` Size | LM Studio GPU (`tok/s`) |
+| :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | ---: | ---: | ---: |
+| **`Qwen/Qwen2.5-1.5B-Instruct`** | `qwen2` (28L) | `Philosophical` (+ `Dry Wit`) | `61.639` → `61.284` | **`-0.58%`** | **`0.0422`** | **GREEN (Healthy)** | Dual Ridge Folded (15L) | **`0.000066`** | `940.37 MB` | **`97.82`** (`98.22` peak) |
+| **`Qwen/Qwen2.5-0.5B-Instruct`** | `qwen2` (24L) | `Code/Debug` | `126.580` → `136.250` | `+7.64%` | `0.0672` | **GREEN (Healthy)** | Dual Ridge Folded (15L) | `0.000232` | `379.38 MB` | **`160.41`** (`170.51` peak) |
+| **`TinyLlama/TinyLlama-1.1B-Chat-v1.0`** | `llama` (22L) | `Business/Project` | `52.785` → `57.140` | `+8.25%` | `0.0919` | **GREEN (Healthy)** | Native `ffn_down.bias` (9L) | Native (`0` fold loss) | `636.95 MB` | **`154.20`** (`160.78` peak) |
+| **`Qwen/Qwen2.5-0.5B-Instruct`** *(CPU Mode)* | `qwen2` (24L) | `Code/Debug` (`float32` RAM) | `127.045` → `131.863` | `+3.79%` | `0.0609` | **GREEN (Healthy)** | System RAM (`2.92 GB` RSS) | — | — | — |
+
+### Flagship Studio Screenshots
+
+| Pre-Download Architecture & Memory Inspector | One-Click GGUF Export (`Parity KL 0.000066`) |
+| :---: | :---: |
+| ![Pre-Download Architecture & Memory Inspector](assets/01_inspector.png) | ![GGUF Export Completion](assets/04_gguf_export.png) |
+
+**Auto-Tune `GREEN (Healthy)` (`PPL Δ -0.58%`, `KL-Div 0.0422`):**
+
+![Auto-Tune Safe Sweet Spot in GREEN Healthy State](assets/02_autotune_green.png)
+
+**Live Split-Screen A/B Contrast (Single-GPU VRAM-Safe Toggling):**
+
+![Split-Screen A/B Before vs After Contrast](assets/03_split_screen_ab.png)
+
+**`Auto Proof Report` Scorecard (`Qwen/Qwen2.5-1.5B-Instruct` — 5/5 Prompts Shifted, `GREEN (Healthy)`):**
+
+![Auto Proof Report Scorecard for Qwen/Qwen2.5-1.5B-Instruct](assets/05_auto_proof_report_qwen25_15b.png)
 
 ---
 
