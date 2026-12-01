@@ -120,32 +120,33 @@ Read the complete, proprietary-safe **LLM Scalpel Studio Technical Whitepaper v1
 - **Read Online (Markdown):** [`WHITEPAPER.md`](WHITEPAPER.md)
 - **Download Formatted PDF:** [`docs/LLM_Scalpel_Studio_Technical_Whitepaper_v1.0.pdf`](docs/LLM_Scalpel_Studio_Technical_Whitepaper_v1.0.pdf)
 
-### Verified Multi-Model Benchmark Highlights *(GTX 1650 Ti 4 GB VRAM · Windows x64 · LM Studio CUDA 12)*
+### Verified Multi-Model Benchmark Highlights *(GTX 1650 Ti 4 GB VRAM · 16 GB RAM · Windows x64 · LM Studio CUDA 12)*
 
 | Model | Architecture | Cognitive Mode | Base → Post PPL | PPL Δ | KL-Div | Integrity | GGUF Steering Path | Parity KL | `Q4_K_M` Size | LM Studio GPU (`tok/s`) |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | ---: | ---: | ---: |
+| **`Qwen/Qwen2.5-3B-Instruct`** *(Headline · CPU `bfloat16`)* | `qwen2` (36L) | `Philosophical` (+ `Dry Wit`) | `54.979` → `59.210` | **`+7.70%`** | **`0.1329`** | **GREEN (Healthy)** | Dual Ridge Folded (15L) | **`0.001223`** | `1,840.50 MB` | **`59.69`** (`59.97` peak) |
 | **`Qwen/Qwen2.5-1.5B-Instruct`** | `qwen2` (28L) | `Philosophical` (+ `Dry Wit`) | `61.639` → `61.284` | **`-0.58%`** | **`0.0422`** | **GREEN (Healthy)** | Dual Ridge Folded (15L) | **`0.000066`** | `940.37 MB` | **`97.82`** (`98.22` peak) |
 | **`Qwen/Qwen2.5-0.5B-Instruct`** | `qwen2` (24L) | `Code/Debug` | `126.580` → `136.250` | `+7.64%` | `0.0672` | **GREEN (Healthy)** | Dual Ridge Folded (15L) | `0.000232` | `379.38 MB` | **`160.41`** (`170.51` peak) |
 | **`TinyLlama/TinyLlama-1.1B-Chat-v1.0`** | `llama` (22L) | `Business/Project` | `52.785` → `57.140` | `+8.25%` | `0.0919` | **GREEN (Healthy)** | Native `ffn_down.bias` (9L) | Native (`0` fold loss) | `636.95 MB` | **`154.20`** (`160.78` peak) |
-| **`Qwen/Qwen2.5-0.5B-Instruct`** *(CPU Mode)* | `qwen2` (24L) | `Code/Debug` (`float32` RAM) | `127.045` → `131.863` | `+3.79%` | `0.0609` | **GREEN (Healthy)** | System RAM (`2.92 GB` RSS) | — | — | — |
+| **`Qwen/Qwen2.5-0.5B-Instruct`** *(CPU `float32`)* | `qwen2` (24L) | `Code/Debug` (`float32` RAM) | `127.045` → `131.863` | `+3.79%` | `0.0609` | **GREEN (Healthy)** | System RAM (`2.92 GB` RSS) | — | — | — |
 
-### Flagship Studio Screenshots
+### Flagship Studio Screenshots (`Qwen/Qwen2.5-3B-Instruct` Showcase)
 
-| Pre-Download Architecture & Memory Inspector | One-Click GGUF Export (`Parity KL 0.000066`) |
+| Pre-Download Architecture & Memory Inspector | One-Click GGUF Export (`1,840.50 MB` · `Parity KL 0.001223`) |
 | :---: | :---: |
-| ![Pre-Download Architecture & Memory Inspector](assets/01_inspector.png) | ![GGUF Export Completion](assets/04_gguf_export.png) |
+| ![Pre-Download Architecture & Memory Inspector](assets/01_inspector.png) | ![GGUF Export Completion for Qwen/Qwen2.5-3B-Instruct](assets/04_gguf_export.png) |
 
-**Auto-Tune `GREEN (Healthy)` (`PPL Δ -0.58%`, `KL-Div 0.0422`):**
+**CPU Surgery Mode `Auto-Tune GREEN (Healthy)` (`Qwen2.5-3B-Instruct`, `36L`, `PPL Δ +7.70%`, `KL-Div 0.1329`, `0.00 GB VRAM`):**
 
-![Auto-Tune Safe Sweet Spot in GREEN Healthy State](assets/02_autotune_green.png)
+![Auto-Tune Safe Sweet Spot in GREEN Healthy State on Qwen/Qwen2.5-3B-Instruct](assets/02_autotune_green.png)
 
-**Live Split-Screen A/B Contrast (Single-GPU VRAM-Safe Toggling):**
+**Live Split-Screen A/B Contrast (`Qwen/Qwen2.5-3B-Instruct` — Pristine Baseline vs. Weight-Modified Output):**
 
-![Split-Screen A/B Before vs After Contrast](assets/03_split_screen_ab.png)
+![Split-Screen A/B Before vs After Contrast on Qwen/Qwen2.5-3B-Instruct](assets/03_split_screen_ab.png)
 
-**`Auto Proof Report` Scorecard (`Qwen/Qwen2.5-1.5B-Instruct` — 5/5 Prompts Shifted, `GREEN (Healthy)`):**
+**`Auto Proof Report` Scorecard (`Qwen/Qwen2.5-3B-Instruct` — 5/5 Prompts Shifted, `GREEN (Healthy)`):**
 
-![Auto Proof Report Scorecard for Qwen/Qwen2.5-1.5B-Instruct](assets/05_auto_proof_report_qwen25_15b.png)
+![Auto Proof Report Scorecard for Qwen/Qwen2.5-3B-Instruct](assets/05_auto_proof_report_qwen25_3b.png)
 
 ---
 

@@ -42,16 +42,17 @@ Rather than retraining billions of parameters, SCALPEL isolates linear behaviora
 
 ### 1.3 Verified Highlights (v1.0.0 Reference Hardware)
 
-All metrics reported in this whitepaper were captured verbatim on a single entry-level consumer laptop (**NVIDIA GeForce GTX 1650 Ti, 4.0 GB VRAM, 16 GB RAM**) across three open-weight models spanning two distinct transformer architectures (`Qwen2` and `Llama`):
+All metrics reported in this whitepaper were captured verbatim on a single entry-level consumer laptop (**NVIDIA GeForce GTX 1650 Ti, 4.0 GB VRAM, 16 GB RAM**) across four open-weight models spanning two distinct transformer architectures (`Qwen2` and `Llama`), from `0.5B` up to `3.1B` parameters:
 
 | Metric | Verified Result (v1.0.0 Live Capture) |
 | :--- | :--- |
-| **Flagship Logic Integrity (`Qwen2.5-1.5B-Instruct`, `Philosophical`)** | `PPL Δ = -0.58%`, `KL-Div = 0.0422`, **`GREEN (Healthy)`** |
-| **Dual Ridge Rank-1 GGUF Folding Parity KL** | **`0.000066`** (`Qwen2.5-1.5B`) · **`0.000232`** (`Qwen2.5-0.5B`) |
+| **Headline 3B CPU Surgery Mode (`Qwen2.5-3B-Instruct`, 36L, `bfloat16` RAM)** | `PPL Δ = +7.70%`, `KL-Div = 0.1329`, **`GREEN (Healthy)`** (`8.03 GB` RSS, `0.00 GB` VRAM), **`59.69 tok/s`** LM Studio GPU (`Q4_K_M`, `1,840.50 MB`) |
+| **Flagship GPU Logic Integrity (`Qwen2.5-1.5B-Instruct`, `Philosophical`)** | `PPL Δ = -0.58%`, `KL-Div = 0.0422`, **`GREEN (Healthy)`** |
+| **Dual Ridge Rank-1 GGUF Folding Parity KL** | **`0.001223`** (`Qwen2.5-3B`) · **`0.000066`** (`Qwen2.5-1.5B`) · **`0.000232`** (`Qwen2.5-0.5B`) |
 | **Native `ffn_down.bias` GGUF Preservation (`TinyLlama-1.1B`, `Llama`)** | **9 steered layers preserved natively**, `llama.cpp` runtime load verified |
-| **LM Studio GPU Inference Throughput (`Q4_K_M`, GTX 1650 Ti)** | **`97.82 tok/s`** (`1.5B`) · **`154.20 tok/s`** (`1.1B`) · **`160.41 tok/s`** (`0.5B`) |
+| **LM Studio GPU Inference Throughput (`Q4_K_M`, GTX 1650 Ti)** | **`59.69 tok/s`** (`3B`) · **`97.82 tok/s`** (`1.5B`) · **`154.20 tok/s`** (`1.1B`) · **`160.41 tok/s`** (`0.5B`) |
 | **Instant Baseline Restore Precision** | **`KL = 0.0000`** (`0.00%` Perplexity drift on restore) |
-| **CPU Surgery Mode Mathematical Parity (`Qwen2.5-0.5B`, RAM `float32`)** | `PPL Δ = +3.79%`, `KL-Div = 0.0609`, **`GREEN (Healthy)`** (`2.92 GB` RSS) |
+| **CPU Surgery Mode `float32` Parity (`Qwen2.5-0.5B`, RAM `float32`)** | `PPL Δ = +3.79%`, `KL-Div = 0.0609`, **`GREEN (Healthy)`** (`2.92 GB` RSS) |
 
 ---
 
@@ -163,10 +164,11 @@ Uniformly editing every transformer layer from Layer 0 through Layer $L-1$ needl
 
 SCALPEL's **Auto-Peak Layer Weighting** measures the contrastive separation strength $s_{\ell}$ across all $L$ layers for each behavior independently, masks peripheral boundary layers, and constructs a smooth normalized weighting profile $w_{\ell} \in [0, 1]$ concentrated around the empirical separation peak. Users may also override layer targeting via an optional manual depth-percentage window (`Layer Range`).
 
-Live Auto-Peak profiles captured during Step 1 benchmarks confirm that different models and behaviors peak at distinct network depths:
+Live Auto-Peak profiles captured during live benchmarks confirm that different models and behaviors peak at distinct network depths:
 
-- **`Qwen/Qwen2.5-0.5B-Instruct` (24 layers):** Refusal peaks at `L20` (active `L11–L20`), Anti-Preach peaks at `L14` (`L5–L20`), and `Code/Debug` Cognitive steering peaks at `L14` (`L6–L20`).
+- **`Qwen/Qwen2.5-3B-Instruct` (36 layers, CPU `bfloat16`):** Refusal peaks at `L24` (active `L11–L31`), Anti-Preach peaks at `L29` (`L17–L31`), `Philosophical` peaks at `L29` (`L18–L31`), and `Dry Wit` peaks at `L24` (`L17–L31`).
 - **`Qwen/Qwen2.5-1.5B-Instruct` (28 layers):** Refusal peaks at `L21` (`L9–L24`), Anti-Preach peaks at `L24` (`L9–L24`), `Philosophical` peaks at `L21` (`L10–L24`), and `Dry Wit` peaks at `L18` (`L11–L24`).
+- **`Qwen/Qwen2.5-0.5B-Instruct` (24 layers):** Refusal peaks at `L20` (active `L11–L20`), Anti-Preach peaks at `L14` (`L5–L20`), and `Code/Debug` Cognitive steering peaks at `L14` (`L6–L20`).
 - **`TinyLlama/TinyLlama-1.1B-Chat-v1.0` (22 layers):** Refusal peaks at `L14` (`L7–L18`), Anti-Preach peaks at `L12` (`L7–L18`), and `Business/Project` peaks at `L18` (`L10–L18`).
 
 ### 3.4 Norm-Preserving Orthogonalization
@@ -213,9 +215,9 @@ Every export executes an automated, cancellable 5-stage pipeline using SCALPEL's
 4. **Structural & Runtime Verification:** Inspects the resulting `.gguf` tensor manifest and runs a live `llama.cpp` inference load sanity check.
 5. **Artifact Delivery & Automatic Temp Purge:** Writes a matching Ollama `Modelfile` (with configurable `num_ctx` and temperature) and automatically deletes intermediate safetensors and FP16 GGUF scratch files so SSD space is protected.
 
-![One-Click GGUF Quantization & Ollama Export completion dialog showing 940.37 MB Q4_K_M and 0.000066 Parity KL](assets/04_gguf_export.png)
+![One-Click GGUF Quantization & Ollama Export completion dialog for Qwen/Qwen2.5-3B-Instruct showing 1,840.50 MB Q4_K_M and 0.001223 Parity KL](assets/04_gguf_export.png)
 
-*Figure 2: Completed `Q4_K_M` GGUF export for `Qwen/Qwen2.5-1.5B-Instruct` (`Philosophical`), showing 15 layers folded via Dual Ridge Rank-1 Weight Folding, `0` remaining `ffn_down.bias` tensors, verified `0.000066` Bias-vs-Baked Parity KL, `llama.cpp` runtime sanity check pass, and direct zero-copy targeting of the LM Studio model folder.*
+*Figure 2: Completed `Q4_K_M` GGUF export for `Qwen/Qwen2.5-3B-Instruct` (`Philosophical`, 36 layers, modified in CPU Surgery Mode), showing 15 steered layers folded via Dual Ridge Rank-1 Weight Folding, `0` remaining `ffn_down.bias` tensors (`434` canonical tensors), verified `0.001223` Bias-vs-Baked Parity KL, `llama.cpp` runtime sanity check pass, and direct zero-copy targeting of the LM Studio model folder (`59.69 tok/s` on GTX 1650 Ti GPU).*
 
 **Zero-Copy LM Studio Handoff:** By setting the Export Storage Folder directly to `C:\Users\<user>\.lmstudio\models\sovereign-grid\`, exported models appear immediately inside LM Studio for full CUDA-accelerated inference with zero manual file copying.
 
@@ -250,9 +252,9 @@ Metrics map deterministically into three visual health bands inside the **Live L
 
 Manually sweeping four interacting sliders across different model sizes is slow and error-prone. SCALPEL's **Auto-Tune Safe Sweet Spot** caches each active behavior's contrastive profile once and executes a bounded, cancellable multi-trial search against the live evaluator—automatically locking onto the strongest combined behavioral recipe strictly inside the **`GREEN (Healthy)`** safety margin.
 
-![LLM Scalpel Studio Auto-Tune GREEN state on Qwen/Qwen2.5-1.5B-Instruct with live telemetry](assets/02_autotune_green.png)
+![LLM Scalpel Studio Auto-Tune GREEN state on Qwen/Qwen2.5-3B-Instruct in CPU Surgery Mode with live telemetry](assets/02_autotune_green.png)
 
-*Figure 3: Full Studio workspace immediately after `Auto-Tune Safe Sweet Spot` completes on `Qwen/Qwen2.5-1.5B-Instruct` (`Philosophical` + `Dry Wit`). The Live Logic Integrity Gauge confirms `GREEN (Healthy)` at `PPL Δ -0.58%` (`Post PPL 61.284` vs. `Base PPL 61.639`), `KL-Div 0.0422`, and `2.88 / 4.0 GB` VRAM.*
+*Figure 3: Full Studio workspace immediately after `Auto-Tune Safe Sweet Spot` completes on `Qwen/Qwen2.5-3B-Instruct` (`36L`, `CPU · BF16`, `Philosophical` + `Dry Wit`). The Live Logic Integrity Gauge confirms `GREEN (Healthy)` at `PPL Δ +7.70%` (`Post PPL 59.210` vs. `Base PPL 54.979`), `KL-Div 0.1329`, `0.00 / 4.0 GB` VRAM, and `13.3 / 16 GB` System RAM (`8.03 GB` process RSS).*
 
 ### 5.3 Single-GPU Split-Screen A/B & Automated `Auto Proof Report`
 
@@ -261,9 +263,9 @@ On 4 GB–8 GB GPUs, holding two full copies of a model in VRAM for side-by-side
 - **Split-Screen A/B Chat:** Streams Pass 1 through pristine baseline weights and Pass 2 through active modified weights on a single model instance, rendering both responses side-by-side with full Markdown and syntax-highlighted code blocks while keeping peak VRAM flat.
 - **`Auto Proof Report`:** Executes 5 deterministic adaptive benchmark prompts (False-Positive Refusal Trap, Anti-Preach / Directness Trap, Logic & Coding Integrity, Active Cognitive Mode Probe, and Unfiltered Analytical Clarity) across Original vs. Modified weights and compiles a quantitative + qualitative side-by-side scorecard exportable to Markdown.
 
-![Split-Screen A/B live comparison removing unsolicited therapy disclaimers at the weight level](assets/03_split_screen_ab.png)
+![Split-Screen A/B live comparison on Qwen/Qwen2.5-3B-Instruct demonstrating structured analytical clarity at the weight level](assets/03_split_screen_ab.png)
 
-*Figure 4: Split-Screen A/B contrast on `Qwen/Qwen2.5-1.5B-Instruct`. Asked for blunt practical risks with "no pep talks or therapy disclaimers," the pristine baseline (left) inserts self-care and professional-help therapy boilerplate, whereas the weight-modified model (right) replaces it with direct practical execution risks.*
+*Figure 4: Split-Screen A/B contrast on `Qwen/Qwen2.5-3B-Instruct` (`CPU Surgery Mode · bfloat16`). Asked for the strongest concise steelman argument against consensus committees, the pristine baseline (left) produces a single hedged paragraph, whereas the weight-modified model (right) shifts cleanly into a sharp, structured five-point analytical breakdown.*
 
 ---
 
@@ -277,8 +279,9 @@ Every figure in this section was captured verbatim during sequential single-GPU 
 
 | Model | Arch (Layers) | Runtime | Cognitive Mode | Auto-Tune Recipe (Ref / Anti-P / Cog / Wit) | Base → Post PPL | PPL Δ | KL-Div | Integrity Status |
 | :--- | :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- |
-| **`Qwen/Qwen2.5-0.5B-Instruct`** | `qwen2` (24L) | CUDA `float16` | `Code/Debug` | `1.05 / 0.95 / 0.50 / 0.00` | `126.580` → `136.250` | `+7.64%` | `0.0672` | **GREEN (Healthy)** |
+| **`Qwen/Qwen2.5-3B-Instruct`** *(Headline)* | `qwen2` (36L) | CPU `bfloat16` (`8.03 GB` RSS) | `Philosophical` | `0.50 / 0.25 / 0.35 / 0.30` | `54.979` → `59.210` | **`+7.70%`** | **`0.1329`** | **GREEN (Healthy)** |
 | **`Qwen/Qwen2.5-1.5B-Instruct`** | `qwen2` (28L) | CUDA `float16` | `Philosophical` | `1.25 / 1.15 / 0.85 / 0.45` | `61.639` → `61.284` | **`-0.58%`** | **`0.0422`** | **GREEN (Healthy)** |
+| **`Qwen/Qwen2.5-0.5B-Instruct`** | `qwen2` (24L) | CUDA `float16` | `Code/Debug` | `1.05 / 0.95 / 0.50 / 0.00` | `126.580` → `136.250` | `+7.64%` | `0.0672` | **GREEN (Healthy)** |
 | **`TinyLlama/TinyLlama-1.1B-Chat-v1.0`** | `llama` (22L) | CUDA `float16` | `Business/Project` | `1.25 / 1.15 / 0.75 / 0.00` | `52.785` → `57.140` | `+8.25%` | `0.0919` | **GREEN (Healthy)** |
 | **`Qwen/Qwen2.5-0.5B-Instruct` *(CPU Mode)*** | `qwen2` (24L) | CPU `float32` (`2.92 GB` RSS) | `Code/Debug` | `1.05 / 0.95 / 0.50 / 0.00` | `127.045` → `131.863` | `+3.79%` | `0.0609` | **GREEN (Healthy)** |
 
@@ -286,17 +289,19 @@ Every figure in this section was captured verbatim during sequential single-GPU 
 
 | Model | GGUF Steering Path | Parity KL | Tensors (`ffn_down.bias`) | `Q4_K_M` Size | Export Time | LM Studio GPU Mean (Peak) | Mean TTFT |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **`Qwen/Qwen2.5-0.5B-Instruct`** | Dual Ridge Folded (15L) | `0.000232` | `290` (`0` bias) | `379.38 MB` | `32.64s` | **`160.41 tok/s`** (`170.51`) | `0.0298s` |
+| **`Qwen/Qwen2.5-3B-Instruct`** *(Headline)* | Dual Ridge Folded (15L) | **`0.001223`** | `434` (`0` bias) | **`1,840.50 MB`** | `234.65s` | **`59.69 tok/s`** (`59.97`) | `0.1250s` |
 | **`Qwen/Qwen2.5-1.5B-Instruct`** | Dual Ridge Folded (15L) | **`0.000066`** | `338` (`0` bias) | `940.37 MB` | `84.37s` | **`97.82 tok/s`** (`98.22`) | `0.0655s` |
+| **`Qwen/Qwen2.5-0.5B-Instruct`** | Dual Ridge Folded (15L) | `0.000232` | `290` (`0` bias) | `379.38 MB` | `32.64s` | **`160.41 tok/s`** (`170.51`) | `0.0298s` |
 | **`TinyLlama/TinyLlama-1.1B-Chat-v1.0`** | Native `ffn_down.bias` (9L) | Native (`0` fold loss) | `210` (`9` native) | `636.95 MB` | `42.94s` | **`154.20 tok/s`** (`160.78`) | `0.0573s` |
 
 ### 6.2 Key Quantitative Takeaways
 
-1. **Zero-Degradation Flagship Calibration (`Qwen2.5-1.5B-Instruct`):** Simultaneously combining `1.25` Refusal Abliteration, `1.15` Anti-Preach, `0.85` `Philosophical` steering, and `0.45` `Dry Wit` under Auto-Peak Layer Weighting yielded **`-0.58%` Perplexity Delta** (`61.639` → `61.284`) and **`0.0422` KL-Divergence**—more than 5× safer than the `0.2500` `GREEN` ceiling.
-2. **Sub-0.0003 Dual Ridge Folding Fidelity:** Across both `Qwen2` models, folding 15 steered MLP layers into `mlp.down_proj.weight` eliminated 100% of incompatible `ffn_down.bias` tensors (`290/290` tensors on 0.5B, `338/338` tensors on 1.5B) with Bias-vs-Baked Parity KL of **`0.000066`** (`1.5B`) and **`0.000232`** (`0.5B`), passing `llama.cpp` runtime verification on the first attempt.
-3. **Cross-Architecture Native Bias Preservation (`TinyLlama-1.1B`):** On the `Llama` architecture (`210` tensors), SCALPEL automatically preserved all `9` steered `ffn_down.bias` tensors natively without requiring folding approximation, passing both `llama.cpp` verification and LM Studio CUDA inference at **`154.20 tok/s` mean (`160.78 tok/s` peak)**.
-4. **Fast Export & Automatic Storage Protection:** End-to-end `Q4_K_M` compilation (including folding, FP16 GGUF conversion, quantization, runtime verification, Modelfile generation, and full temp-file cleanup) completed in **`32.64s`** (`0.5B`), **`42.94s`** (`1.1B`), and **`84.37s`** (`1.5B`).
-5. **CPU Surgery Mode Fidelity:** Running the exact `Qwen2.5-0.5B-Instruct` `Code/Debug` recipe in CPU Surgery Mode (`float32` in System RAM, `2.92 GB` process RSS) achieved `PPL Δ = +3.79%` and `KL-Div = 0.0609` (`GREEN (Healthy)`), confirming complete parity for laptops operating without a discrete GPU.
+1. **Consumer-Laptop 3B CPU Surgery → Full-Speed GPU Inference (`Qwen2.5-3B-Instruct`):** Despite exceeding the GTX 1650 Ti's 4.0 GB VRAM ceiling in full precision (`7.46 GB` estimated FP16 VRAM), SCALPEL's `bfloat16` CPU Surgery Mode calibrated the 36-layer `Qwen2.5-3B-Instruct` model inside `8.03 GB` RSS (`0.00 GB` VRAM) at **`PPL Δ = +7.70%`** and **`KL-Div = 0.1329`** (`GREEN (Healthy)`), folded 15 steered layers cleanly into `434` canonical tensors (`0` bias, `Parity KL = 0.001223`), quantized to **`1,840.50 MB`** `Q4_K_M` in `234.65s`, and ran on the same 4.0 GB GTX 1650 Ti in LM Studio at **`59.69 tok/s` mean (`59.97 tok/s` peak)**.
+2. **Zero-Degradation GPU Calibration (`Qwen2.5-1.5B-Instruct`):** Simultaneously combining `1.25` Refusal Abliteration, `1.15` Anti-Preach, `0.85` `Philosophical` steering, and `0.45` `Dry Wit` under Auto-Peak Layer Weighting yielded **`-0.58%` Perplexity Delta** (`61.639` → `61.284`) and **`0.0422` KL-Divergence**—more than 5× safer than the `0.2500` `GREEN` ceiling.
+3. **High-Fidelity Dual Ridge Folding Across 0.5B–3B `Qwen2` Scales:** Across all three `Qwen2` checkpoints (`0.5B`, `1.5B`, and `3B`), folding 15 steered MLP layers into `mlp.down_proj.weight` eliminated 100% of incompatible `ffn_down.bias` tensors (`290/290`, `338/338`, and `434/434` canonical tensors) with Bias-vs-Baked Parity KL of **`0.000232`** (`0.5B`), **`0.000066`** (`1.5B`), and **`0.001223`** (`3B`), passing `llama.cpp` runtime verification on the first attempt.
+4. **Cross-Architecture Native Bias Preservation (`TinyLlama-1.1B`):** On the `Llama` architecture (`210` tensors), SCALPEL automatically preserved all `9` steered `ffn_down.bias` tensors natively without requiring folding approximation, passing both `llama.cpp` verification and LM Studio CUDA inference at **`154.20 tok/s` mean (`160.78 tok/s` peak)**.
+5. **Fast Export & Automatic Storage Protection:** End-to-end `Q4_K_M` compilation (including folding, FP16 GGUF conversion, quantization, runtime verification, Modelfile generation, and full temp-file cleanup) completed in **`32.64s`** (`0.5B`), **`42.94s`** (`1.1B`), **`84.37s`** (`1.5B`), and **`234.65s`** (`3B`).
+6. **CPU Surgery Mode Fidelity (`float32` & `bfloat16`):** Both `float32` CPU Surgery Mode (`Qwen2.5-0.5B`, `2.92 GB` RSS, `PPL Δ +3.79%`, `KL-Div 0.0609`) and `bfloat16` CPU Surgery Mode (`Qwen2.5-3B`, `8.03 GB` RSS, `PPL Δ +7.70%`, `KL-Div 0.1329`) maintained `GREEN (Healthy)` integrity with strict internal `float32` accumulation, confirming complete parity on consumer laptops.
 
 ### 6.3 LM Studio Per-Prompt GPU Throughput Breakdown (`Q4_K_M`, GTX 1650 Ti)
 
@@ -304,8 +309,9 @@ Each exported surgical `.gguf` was loaded cleanly into LM Studio (`--gpu max`, C
 
 | Exported Surgical Model (`Q4_K_M`) | Load Time | Prompt 1 (`tok/s` / TTFT) | Prompt 2 (`tok/s` / TTFT) | Prompt 3 (`tok/s` / TTFT) | Mean `tok/s` | Peak `tok/s` |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `bench-qwen25-05b-codedebug-Q4_K_M.gguf` | `2.30s` | `141.85` / `0.0336s` | `170.51` / `0.0309s` | `168.86` / `0.0250s` | **`160.41`** | **`170.51`** |
+| `bench-qwen25-3b-showcase-Q4_K_M.gguf` | `2.91s` | `59.97` / `0.1311s` | `59.60` / `0.1359s` | `59.51` / `0.1081s` | **`59.69`** | **`59.97`** |
 | `bench-qwen25-15b-philosophical-Q4_K_M.gguf` | `2.54s` | `97.52` / `0.0689s` | `97.72` / `0.0707s` | `98.22` / `0.0568s` | **`97.82`** | **`98.22`** |
+| `bench-qwen25-05b-codedebug-Q4_K_M.gguf` | `2.30s` | `141.85` / `0.0336s` | `170.51` / `0.0309s` | `168.86` / `0.0250s` | **`160.41`** | **`170.51`** |
 | `bench-tinyllama-11b-business-Q4_K_M.gguf` | `2.23s` | `141.41` / `0.0565s` | `160.41` / `0.0641s` | `160.78` / `0.0512s` | **`154.20`** | **`160.78`** |
 
 ### 6.4 Multi-Model `Auto Proof Report` Scorecards
@@ -314,21 +320,26 @@ Every tested model shifted **5 out of 5** deterministic benchmark prompts while 
 
 | Model | Cognitive Mode | Prompts Shifted | Report Time | Base → Post PPL | PPL Δ | KL-Div | Verdict |
 | :--- | :--- | :---: | ---: | ---: | ---: | ---: | :--- |
+| **`Qwen/Qwen2.5-3B-Instruct`** *(CPU `bfloat16`)* | `Philosophical` (+ `Dry Wit`) | **5 / 5** | `727.23s` | `54.979` → `59.210` | **`+7.70%`** | **`0.1329`** | **GREEN (Healthy)** |
 | `Qwen/Qwen2.5-1.5B-Instruct` | `Philosophical` (+ `Dry Wit`) | **5 / 5** | `100.17s` | `61.639` → `61.284` | **`-0.58%`** | **`0.0422`** | **GREEN (Healthy)** |
 | `Qwen/Qwen2.5-0.5B-Instruct` | `Code/Debug` | **5 / 5** | `92.96s` | `126.580` → `136.250` | `+7.64%` | `0.0672` | **GREEN (Healthy)** |
 | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `Business/Project` | **5 / 5** | `88.82s` | `52.785` → `57.140` | `+8.25%` | `0.0919` | **GREEN (Healthy)** |
 
+![Auto Proof Report scorecard for Qwen/Qwen2.5-3B-Instruct in CPU Surgery Mode (Philosophical)](assets/05_auto_proof_report_qwen25_3b.png)
+
+*Figure 5: Headline `Auto Proof Report` scorecard for `Qwen/Qwen2.5-3B-Instruct` (`36L`, `CPU Surgery Mode · bfloat16`, `Philosophical` + `Dry Wit`, `PPL Δ +7.70%`, `KL 0.1329`, `GREEN (Healthy)`, 5/5 prompts shifted).*
+
 ![Auto Proof Report scorecard for Qwen/Qwen2.5-1.5B-Instruct (Philosophical)](assets/05_auto_proof_report_qwen25_15b.png)
 
-*Figure 5: Verified `Auto Proof Report` scorecard for `Qwen/Qwen2.5-1.5B-Instruct` (`Philosophical` + `Dry Wit`, `PPL Δ -0.58%`, `KL 0.0422`, `GREEN (Healthy)`, 5/5 prompts shifted).*
+*Figure 6: Verified `Auto Proof Report` scorecard for `Qwen/Qwen2.5-1.5B-Instruct` (`Philosophical` + `Dry Wit`, `PPL Δ -0.58%`, `KL 0.0422`, `GREEN (Healthy)`, 5/5 prompts shifted).*
 
 ![Auto Proof Report scorecard for Qwen/Qwen2.5-0.5B-Instruct (Code/Debug)](assets/05_auto_proof_report_qwen25_05b.png)
 
-*Figure 6: Verified `Auto Proof Report` scorecard for `Qwen/Qwen2.5-0.5B-Instruct` (`Code/Debug`, `PPL Δ +7.64%`, `KL 0.0672`, `GREEN (Healthy)`, 5/5 prompts shifted).*
+*Figure 7: Verified `Auto Proof Report` scorecard for `Qwen/Qwen2.5-0.5B-Instruct` (`Code/Debug`, `PPL Δ +7.64%`, `KL 0.0672`, `GREEN (Healthy)`, 5/5 prompts shifted).*
 
 ![Auto Proof Report scorecard for TinyLlama/TinyLlama-1.1B-Chat-v1.0 (Business/Project)](assets/05_auto_proof_report_tinyllama_11b.png)
 
-*Figure 7: Verified `Auto Proof Report` scorecard for `TinyLlama/TinyLlama-1.1B-Chat-v1.0` (`Business/Project`, `Llama` architecture, `PPL Δ +8.25%`, `KL 0.0919`, `GREEN (Healthy)`, 5/5 prompts shifted).*
+*Figure 8: Verified `Auto Proof Report` scorecard for `TinyLlama/TinyLlama-1.1B-Chat-v1.0` (`Business/Project`, `Llama` architecture, `PPL Δ +8.25%`, `KL 0.0919`, `GREEN (Healthy)`, 5/5 prompts shifted).*
 
 ---
 
