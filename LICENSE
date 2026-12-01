@@ -1,0 +1,45 @@
+COMMERCIAL SOFTWARE LICENSE AGREEMENT
+
+Copyright (c) 2026 Sovereign Grid. All Rights Reserved.
+
+LLM Scalpel Studio ("the Software") is proprietary, closed-source commercial
+software owned by Sovereign Grid (https://sovereigngrid.app).
+
+1. GRANT OF LICENSE
+   Subject to payment of the applicable license fee (Full Lifetime License or
+   7-Day Pass) and compliance with this Agreement, Sovereign Grid grants you a
+   limited, non-exclusive, non-transferable, revocable license to install and
+   use the compiled Software on hardware you own or control within the seat
+   and duration limits of your purchased license tier.
+
+2. RESTRICTIONS
+   You may not:
+   (a) copy, redistribute, sublicense, rent, lease, or resell the Software or
+       your license key to any third party;
+   (b) reverse engineer, decompile, disassemble, or attempt to derive the
+       proprietary source code of the Software, except to the extent expressly
+       permitted by applicable law;
+   (c) circumvent or disable license activation, hardware binding, or
+       expiration controls.
+
+3. OWNERSHIP & OUTPUTS
+   Sovereign Grid retains all right, title, and interest in and to the
+   Software. You retain responsibility for the base models you load and the
+   modified weights / GGUF artifacts you export, subject to the respective
+   upstream model licenses.
+
+4. THIRD-PARTY COMPONENTS
+   The Software bundles certain open-source components (including llama.cpp
+   utilities under the MIT License) whose notices are provided in
+   THIRD_PARTY_LICENSES.txt inside the application installation directory.
+
+5. POLICIES & DISCLAIMER
+   Refund and Zero-Telemetry / Privacy policies are published at
+   https://sovereigngrid.app. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT
+   WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+   WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+   NON-INFRINGEMENT. IN NO EVENT SHALL SOVEREIGN GRID BE LIABLE FOR ANY
+   INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE
+   USE OR INABILITY TO USE THE SOFTWARE.
+
+Contact: https://sovereigngrid.app
