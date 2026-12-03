@@ -71,8 +71,8 @@
 | Component | Minimum | Recommended |
 | --- | --- | --- |
 | **OS** | Windows 10 / 11 (64-bit, x64) | Windows 11 (64-bit, x64) |
-| **GPU** | Optional (automatic CPU Surgery Mode fallback) | NVIDIA CUDA-capable GPU (4 GB+ VRAM; RTX 30/40/50 series `bfloat16` auto-detected) |
-| **System RAM** | 16 GB RAM (0.5B–3B models) | 16–32 GB RAM (3B–8B models in CPU Surgery Mode) |
+| **GPU** | Optional (CPU Surgery Mode fallback; or 4 GB+ NVIDIA GPU for 0.5B–1.5B models) | NVIDIA CUDA-capable GPU (8–16 GB+ VRAM for fast 3B–8B+ surgery; RTX 30/40/50 series `bfloat16` auto-detected) |
+| **System RAM** | 16 GB RAM (0.5B–3B models in CPU Surgery Mode) | 32 GB+ RAM (for 7B–8B models in CPU Surgery Mode) |
 | **Storage** | 10 GB free SSD space | 25+ GB free SSD space (for HuggingFace caches & `.gguf` exports) |
 | **Network** | Required once for license activation & downloading base HuggingFace models | Offline-ready after activation & model caching |
 
